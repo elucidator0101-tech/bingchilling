@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bingchilling — Lời xin lỗi</title>
+  <style>
+    :root{--bg:#fff0f6;--card:#ffffff;--accent:#ff6b81;--muted:#6b6b6b}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#fff8fb 0%, #fff0f6 100%);color:#222}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{background:var(--card);border-radius:16px;padding:28px;max-width:720px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,0.08);text-align:center}
+    img.avatar{width:120px;height:120px;object-fit:cover;border-radius:999px;border:6px solid rgba(255,107,129,0.12);display:block;margin:0 auto 18px}
+    h1{margin:0 0 8px;font-size:24px;color:var(--accent)}
+    p.lead{margin:0 0 18px;color:var(--muted);font-size:16px}
+    .buttons{display:flex;gap:12px;justify-content:center;margin-top:12px}
+    button{padding:12px 18px;border-radius:12px;border:0;font-weight:600;cursor:pointer;background:#eee}
+    button:focus{outline:3px solid rgba(255,107,129,0.18)}
+    .accept{background:linear-gradient(90deg,#ff9aa2,#ff6b81);color:#fff;box-shadow:0 6px 18px rgba(255,107,129,0.22)}
+    .decline{background:#fff;border:1px solid #f1f1f1}
+    .small{font-size:13px;color:#777;margin-top:10px}
+    @media (max-width:420px){.card{padding:18px}h1{font-size:20px}img.avatar{width:96px;height:96px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <article class="card" aria-labelledby="title">
+      <img class="avatar" src="meo.jpg" alt="Hình chú mèo dễ thương">
+      <h1 id="title">Cậu ơi, cho tớ xin lỗi nhóooo 💌</h1>
+      <p class="lead">Tớ biết tớ sai rồi. Cậu không cần trả lời ngay — chỉ cần cậu biết tớ thật lòng xin lỗi. Nếu cậu tha thứ, tớ hứa sẽ sửa.</p>
+
+      <div class="buttons">
+        <button class="accept" id="btnAccept" type="button">Tớ chấp nhận</button>
+        <button class="decline" id="btnDecline" type="button" aria-label="Không bao giờ">Không bao giờ</button>
+      </div>
+
+      <p class="small">(Sau 5 lần bấm nút "Không bao giờ", cậu sẽ chỉ còn lựa chọn tha lỗi thôi 🐾)</p>
+    </article>
+  </main>
+
+  <script>
+    const accept = document.getElementById('btnAccept');
+    const decline = document.getElementById('btnDecline');
+    let declineCount = 0;
+
+    accept.addEventListener('click', ()=>{
+      accept.disabled = true;
+      accept.textContent = 'Cảm ơn cậu ❤️';
+      setTimeout(()=>{
+        accept.textContent = 'Tớ chấp nhận';
+        accept.disabled = false;
+      }, 3000);
+      alert('Tớ biết ơn cậu nhiều lắm — tớ sẽ làm tốt hơn.');
+    });
+
+    decline.addEventListener('click', ()=>{
+      declineCount++;
+      if (declineCount < 5) {
+        alert(`Cậu đã bấm "Không bao giờ" lần ${declineCount}. Nhưng tớ vẫn chờ cậu tha lỗi...`);
+      } else {
+        decline.disabled = true;
+        decline.style.opacity = '0.5';
+        decline.textContent = 'Không thể từ chối';
+        alert('Hết cách từ chối rồi, chỉ còn cách tha lỗi cho tớ thôi 🥺');
+      }
+    });
+  </script>
+</body>
+</html>
